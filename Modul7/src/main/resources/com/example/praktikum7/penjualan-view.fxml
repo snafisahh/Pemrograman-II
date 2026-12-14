@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" prefWidth="750.0" prefHeight="550.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.praktikum7.controller.PenjualanController">
+    <padding>
+        <Insets top="20.0" right="25.0" bottom="20.0" left="25.0"/>
+    </padding>
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="90.0"/>
+            <ColumnConstraints prefWidth="300.0"/>
+        </columnConstraints>
+
+        <Label text="Jumlah" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtJumlah" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Total Harga" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtTotalHarga" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Tanggal" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="dpTanggal" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="ID Pelanggan" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtPelangganId" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="ID Buku" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="txtBukuId" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Button text="Add" onAction="#tambahData" prefWidth="90.0"/>
+        <Button text="Edit" onAction="#ubahData" prefWidth="90.0"/>
+        <Button text="Delete" onAction="#hapusData" prefWidth="90.0"/>
+    </HBox>
+
+    <TableView fx:id="tabelPenjualan" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="65.0"/>
+            <TableColumn fx:id="colJumlah" text="Jumlah" prefWidth="75.0"/>
+            <TableColumn fx:id="colTotalHarga" text="Total Harga" prefWidth="120.0"/>
+            <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="120.0"/>
+            <TableColumn fx:id="colPelangganId" text="ID Pelanggan" prefWidth="110.0"/>
+            <TableColumn fx:id="colBukuId" text="ID Buku" prefWidth="90.0"/>
+        </columns>
+    </TableView>
+</VBox>
